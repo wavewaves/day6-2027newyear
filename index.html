@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="DAY6와 함께 고르는 2027 새해 첫 곡">
+  <title>DAY6 · 2027 첫 곡</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090e1d; --panel: #111a30; --ink: #f6f2ec;
+      --muted: #a9b3c9; --accent: #d9c6a6; --line: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(88,111,166,.26), transparent 48%),
+        radial-gradient(circle at 15% 70%, rgba(88,111,166,.10), transparent 30%),
+        var(--bg);
+    }
+    .stars, .stars:before, .stars:after {
+      position: fixed; inset: 0; pointer-events: none; content: ""; opacity: .35;
+      background-image: radial-gradient(1px 1px at 12% 18%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 72% 22%, #fff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 38% 61%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 88% 76%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 58% 88%, #fff 98%, transparent);
+      animation: twinkle 5s ease-in-out infinite alternate;
+    }
+    .stars:before { transform: translate(12px, 18px); animation-delay: -2s; }
+    .stars:after { transform: translate(-15px, 8px); animation-delay: -3.5s; }
+    @keyframes twinkle { from { opacity: .12; } to { opacity: .5; } }
+    main { width: min(100% - 32px, 760px); margin: 0 auto; padding: 26px 0 48px; position: relative; }
+    .eyebrow { text-align: center; letter-spacing: .24em; font-size: 10px; color: #c8cddd; }
+    h1 { font-size: clamp(25px, 7vw, 42px); line-height: 1.15; text-align: center; margin: 12px 0 8px; letter-spacing: -.04em; }
+    .sub { text-align: center; color: var(--muted); font-size: 13px; margin: 0 0 22px; }
+    .intro-image { display:block; width:100%; height:auto; border-radius: 18px; box-shadow: 0 22px 70px rgba(0,0,0,.38); }
+    .intro-actions { text-align:center; padding: 22px 0 10px; }
+    button, .yt-link {
+      border: 0; cursor: pointer; text-decoration: none; display: inline-flex; align-items:center; justify-content:center;
+      min-height: 50px; padding: 0 24px; border-radius: 999px; font-size: 15px; font-weight: 750;
+      color: #172033; background: linear-gradient(135deg, #f0e4d2, #cbb99f);
+      box-shadow: 0 8px 28px rgba(210,190,160,.18); transition: transform .2s, filter .2s;
+    }
+    button:hover, .yt-link:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    button:active { transform: scale(.98); }
+    .hint { color: #8995ae; font-size: 11px; margin-top: 12px; }
+    .screen { display:none; animation: fade .65s ease both; }
+    .screen.active { display:block; }
+    @keyframes fade { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    .result-card {
+      margin: 24px auto 0; padding: clamp(18px, 5vw, 30px); border: 1px solid var(--line);
+      border-radius: 22px; background: linear-gradient(160deg, rgba(28,41,68,.94), rgba(12,19,36,.96));
+      box-shadow: 0 24px 70px rgba(0,0,0,.32); text-align:center;
+    }
+    .poster-label { color: var(--accent); font-size: 10px; letter-spacing: .22em; }
+    .album-placeholder {
+      width: min(68vw, 300px); aspect-ratio: 1; margin: 18px auto;
+      border-radius: 12px; background:
+        radial-gradient(circle at 70% 25%, rgba(222,207,181,.55), transparent 22%),
+        radial-gradient(circle at 25% 75%, rgba(99,129,177,.5), transparent 34%),
+        linear-gradient(145deg, #384b6b, #111b31 68%);
+      display:grid; place-items:center; border:1px solid rgba(255,255,255,.16);
+      box-shadow: 0 12px 35px rgba(0,0,0,.32); overflow:hidden; position:relative;
+    }
+    .album-placeholder:before { content:""; position:absolute; width:78%; height:78%; border:1px solid rgba(255,255,255,.22); border-radius:50%; }
+    .album-placeholder span { font-family: Georgia, serif; font-size: clamp(24px, 7vw, 38px); letter-spacing:.12em; z-index:1; }
+    .song-title { font-size: clamp(24px, 6vw, 34px); margin: 8px 0 5px; }
+    .artist { color: var(--muted); font-size: 13px; }
+    .player-wrap { margin: 22px auto 0; overflow:hidden; border-radius: 13px; background:#000; aspect-ratio:16/9; }
+    iframe { width:100%; height:100%; border:0; display:block; }
+    .result-actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:20px; }
+    .secondary { color:var(--ink); background:rgba(255,255,255,.08); border:1px solid var(--line); box-shadow:none; }
+    .yt-link { min-height:46px; font-size:13px; }
+    .note { color:#8995ae; font-size:11px; line-height:1.6; margin:16px auto 0; max-width:480px; }
+    .back { background:none; color:#b8c2d7; box-shadow:none; border:1px solid var(--line); min-height:42px; font-size:12px; }
+    footer { text-align:center; color:#64718d; font-size:10px; letter-spacing:.14em; margin-top:28px; }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { animation:none !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <main>
+    <section id="intro" class="screen active">
+      <p class="eyebrow">A NEW YEAR WITH DAY6</p>
+      <h1>2027 · FIRST SONG</h1>
+      <p class="sub">새해의 첫 순간을 DAY6와 함께</p>
+      <img class="intro-image" src="assets/intro-day6.jpeg" alt="DAY6 새해 인사 이미지">
+      <div class="intro-actions">
+        <button id="enterBtn">마이데이 6기 연장… 하실 거죠?</button>
+        <div class="hint">TAP TO OPEN YOUR NEW YEAR</div>
+      </div>
+    </section>
+
+    <section id="result" class="screen">
+      <p class="eyebrow">YOUR FIRST SONG OF 2027</p>
+      <h1>올해의 첫 곡은?</h1>
+      <p class="sub">DAY6의 노래 중 한 곡을 골랐어요.</p>
+      <article class="result-card">
+        <div class="poster-label">HAPPY NEW YEAR · MY DAY</div>
+        <div class="album-placeholder"><span>DAY6</span></div>
+        <div class="poster-label">YOUR 2027 SOUNDTRACK</div>
+        <h2 id="songTitle" class="song-title">Song title</h2>
+        <div class="artist">DAY6</div>
+        <div class="player-wrap">
+          <iframe id="player" title="DAY6 YouTube music video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="result-actions">
+          <button id="againBtn">다시 뽑기</button>
+          <a id="youtubeLink" class="yt-link" href="#" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>
+          <button id="backBtn" class="back">처음으로</button>
+        </div>
+        <p class="note">영상은 유튜브 플레이어로 페이지 안에서 재생돼요. 일부 영상은 업로더 설정에 따라 외부 사이트 재생이 제한될 수 있어요.</p>
+      </article>
+    </section>
+    <footer>DAY6 · MY DAY · 2027</footer>
+  </main>
+<script>
+const songs = [
+  {
+    "title": "날아라! 드림라이더",
+    "id": "N-a9Nvv9fYU"
+  },
+  {
+    "title": "My Way",
+    "id": "WIDTYDVcBQk"
+  },
+  {
+    "title": "welcome to the show",
+    "id": "r_TaK1KmaLc"
+  },
+  {
+    "title": "한 페이지가 될 수 있게",
+    "id": "iQBOu81LkT0"
+  },
+  {
+    "title": "Best Part",
+    "id": "3fYZ-20uTok"
+  },
+  {
+    "title": "반드시 웃는다",
+    "id": "k0uViN9EZK0"
+  },
+  {
+    "title": "때려쳐",
+    "id": "I1nGGToyte8"
+  },
+  {
+    "title": "완전멋지잖아",
+    "id": "22p1zIju_jE"
+  },
+  {
+    "title": "Better Better",
+    "id": "kQBAEEWwRgo"
+  },
+  {
+    "title": "놀래!",
+    "id": "21Qb_BInpUc"
+  },
+  {
+    "title": "그녀가 웃었다",
+    "id": "09ig852MsMg"
+  },
+  {
+    "title": "무적 (ONE)",
+    "id": "aoTdW4GLtIQ"
+  },
+  {
+    "title": "바래",
+    "id": "nYf1adRyd0w"
+  },
+  {
+    "title": "Counter",
+    "id": "B9vB01PEnzE"
+  },
+  {
+    "title": "say wow",
+    "id": "8meVwcHtoQk"
+  },
+  {
+    "title": "Free하게",
+    "id": "SujoDZYCMCs"
+  },
+  {
+    "title": "행운을 빌어줘",
+    "id": "v7H6S1D_z4E"
+  },
+  {
+    "title": "그리다보면",
+    "id": "Na7z7o10AQA"
+  },
+  {
+    "title": "언젠가 봄은 찾아 올거야",
+    "id": "RJyWFx1gjA4"
+  },
+  {
+    "title": "Wish",
+    "id": "Zxjiwzyk1aY"
+  },
+  {
+    "title": "Go Beyond",
+    "id": "KQaL1-vmYzI"
+  },
+  {
+    "title": "응원가",
+    "id": "1pPc-PUjO3Q"
+  },
+  {
+    "title": "Spike",
+    "id": "BkvwNZWXCg8"
+  },
+  {
+    "title": "오늘만을 너만을 이날을",
+    "id": "BqxKyhFt1qE"
+  },
+  {
+    "title": "The Greatest",
+    "id": "bTuUeqBW9D4"
+  },
+  {
+    "title": "I don’t wanna lose",
+    "id": "sEyxJSVOA9A"
+  },
+  {
+    "title": "나무는 결국 겨울을 견뎌낼거야",
+    "id": "_iyL9y-SI6E"
+  },
+  {
+    "title": "Easy",
+    "id": "0kZABfrug1o"
+  },
+  {
+    "title": "Love parade",
+    "id": "kO-Iy7lVFBc"
+  }
+];
+const intro = document.getElementById('intro');
+const result = document.getElementById('result');
+const title = document.getElementById('songTitle');
+const player = document.getElementById('player');
+const youtubeLink = document.getElementById('youtubeLink');
+let previousIndex = -1;
+
+function pickSong() {
+  let index;
+  if (songs.length === 1) index = 0;
+  else {
+    do { index = Math.floor(Math.random() * songs.length); }
+    while (index === previousIndex);
+  }
+  previousIndex = index;
+  const song = songs[index];
+  title.textContent = song.title;
+  const watchUrl = `https://www.youtube.com/watch?v=${song.id}`;
+  youtubeLink.href = watchUrl;
+  // Embedded player; autoplay is requested, but browser/user settings may require a tap.
+  player.src = `https://www.youtube-nocookie.com/embed/${song.id}?autoplay=1&rel=0`;
+}
+
+document.getElementById('enterBtn').addEventListener('click', () => {
+  pickSong();
+  intro.classList.remove('active');
+  result.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+document.getElementById('againBtn').addEventListener('click', () => {
+  pickSong();
+});
+document.getElementById('backBtn').addEventListener('click', () => {
+  player.src = '';
+  result.classList.remove('active');
+  intro.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+</body>
+</html>
